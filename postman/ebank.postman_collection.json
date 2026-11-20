@@ -1,0 +1,201 @@
+{
+  "info": {
+    "_postman_id": "a428d229-8ea4-45b2-9f48-899cc7406d69",
+    "name": "EBank Microservices",
+    "description": "Smoke tests REST, chatbot, SSE and MCP for the EBank project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gateway", "value": "http://localhost:9999" },
+    { "key": "customerMcp", "value": "http://localhost:8056/mcp" },
+    { "key": "ebankMcp", "value": "http://localhost:8057/mcp" },
+    { "key": "customerSession", "value": "" },
+    { "key": "ebankSession", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "REST via Gateway",
+      "item": [
+        {
+          "name": "List customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/CUSTOMER-SERVICE/customers"
+          }
+        },
+        {
+          "name": "List accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/EBANK-SERVICE/accounts"
+          }
+        },
+        {
+          "name": "Accounts for customer 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/EBANK-SERVICE/accounts/customer/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chatbot",
+      "item": [
+        {
+          "name": "Chat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/EBANK-BOT/chat?query=liste%20les%20clients"
+          }
+        },
+        {
+          "name": "Chat stream (SSE)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "text/event-stream" }],
+            "url": "{{gateway}}/EBANK-BOT/chatStream?query=liste%20les%20clients"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MCP - Customer",
+      "item": [
+        {
+          "name": "Initialize customer MCP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const session = pm.response.headers.get('Mcp-Session-Id');",
+                  "if (session) pm.collectionVariables.set('customerSession', session);",
+                  "pm.test('MCP initialize accepted', () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"postman\",\"version\":\"1.0\"}}}"
+            },
+            "url": "{{customerMcp}}"
+          }
+        },
+        {
+          "name": "Confirm customer initialization",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Mcp-Session-Id", "value": "{{customerSession}}" },
+              { "key": "MCP-Protocol-Version", "value": "2025-06-18" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+            },
+            "url": "{{customerMcp}}"
+          }
+        },
+        {
+          "name": "List customer MCP tools",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Mcp-Session-Id", "value": "{{customerSession}}" },
+              { "key": "MCP-Protocol-Version", "value": "2025-06-18" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}"
+            },
+            "url": "{{customerMcp}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MCP - EBank",
+      "item": [
+        {
+          "name": "Initialize ebank MCP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const session = pm.response.headers.get('Mcp-Session-Id');",
+                  "if (session) pm.collectionVariables.set('ebankSession', session);",
+                  "pm.test('MCP initialize accepted', () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"postman\",\"version\":\"1.0\"}}}"
+            },
+            "url": "{{ebankMcp}}"
+          }
+        },
+        {
+          "name": "Confirm ebank initialization",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Mcp-Session-Id", "value": "{{ebankSession}}" },
+              { "key": "MCP-Protocol-Version", "value": "2025-06-18" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+            },
+            "url": "{{ebankMcp}}"
+          }
+        },
+        {
+          "name": "List ebank MCP tools",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json, text/event-stream" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Mcp-Session-Id", "value": "{{ebankSession}}" },
+              { "key": "MCP-Protocol-Version", "value": "2025-06-18" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}"
+            },
+            "url": "{{ebankMcp}}"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<section class="chat-shell mx-auto">
+  <header class="chat-heading mb-4">
+    <span class="chat-avatar"><i class="bi bi-robot"></i></span>
+    <div>
+      <h2 class="h4 mb-1">Assistant bancaire</h2>
+      <p class="text-secondary mb-0">Posez vos questions sur les clients et les comptes</p>
+    </div>
+  </header>
+
+  @if (question) {
+    <div class="chat-message user-message">
+      <span class="message-label">Vous</span>
+      <p class="mb-0">{{ question }}</p>
+    </div>
+  }
+
+  @if (response || loading) {
+    <div class="chat-message assistant-message">
+      <span class="message-label">Assistant EBank</span>
+      @if (response) {
+        <markdown [data]="response"></markdown>
+      }
+      @if (loading && !response) {
+        <div class="d-flex align-items-center gap-2 text-secondary">
+          <span class="spinner-border spinner-border-sm" role="status"></span>
+          <span>Je réfléchis...</span>
+        </div>
+      }
+      @if (streaming && response) {
+        <span class="spinner-grow spinner-grow-sm text-primary" aria-label="Réponse en cours"></span>
+      }
+    </div>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+
+  <div class="input-group chat-input mt-4">
+    <input
+      class="form-control"
+      [(ngModel)]="query"
+      placeholder="Ex. Liste les clients bancaires"
+      (keyup.enter)="send()"
+      [disabled]="loading">
+    <button class="btn btn-outline-primary" type="button" (click)="sendStream()" [disabled]="loading || !query.trim()" aria-label="Envoyer en streaming">
+      <i class="bi bi-lightning"></i>
+    </button>
+    <button class="btn btn-primary" type="button" (click)="send()" [disabled]="loading || !query.trim()" aria-label="Envoyer">
+      <i class="bi bi-send"></i>
+    </button>
+  </div>
+  <p class="small text-secondary mt-2">Entrée : réponse complète · Éclair : réponse en streaming</p>
+</section>

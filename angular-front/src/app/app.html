@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-md navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" routerLink="/accounts">EBank</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Ouvrir la navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" routerLink="/accounts" routerLinkActive="active">Home</a>
+        <a class="nav-link" routerLink="/accounts" routerLinkActive="active">Accounts</a>
+        <a class="nav-link" routerLink="/bot" routerLinkActive="active">Bot</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/accounts">Accounts</a></li>
+            <li><a class="dropdown-item" routerLink="/bot">Assistant</a></li>
+          </ul>
+        </div>
+        <span class="nav-link disabled" aria-disabled="true">Disabled</span>
+      </div>
+      <form class="d-flex" role="search" (submit)="$event.preventDefault()">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+@if (loadingService.isLoading()) {
+  <div class="global-loading" role="status" aria-label="Chargement">
+    <div class="spinner-border text-primary"></div>
+  </div>
+}
+
+<main class="container py-4">
+  <router-outlet />
+</main>

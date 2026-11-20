@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f7f9fc;
+}
+
+.navbar {
+  box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 8%);
+}
+
+main.container {
+  min-height: calc(100vh - 56px);
+}
+
+.global-loading {
+  position: fixed;
+  z-index: 1050;
+  inset: 56px 0 auto;
+  display: grid;
+  min-height: 3px;
+  place-items: center;
+  pointer-events: none;
+}

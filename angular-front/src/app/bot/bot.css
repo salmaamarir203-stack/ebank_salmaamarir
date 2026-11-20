@@ -1,0 +1,72 @@
+.chat-shell {
+  max-width: 860px;
+}
+
+.chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chat-avatar {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f0ff;
+  color: #0d6efd;
+  font-size: 1.4rem;
+}
+
+.chat-message {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 1rem;
+}
+
+.user-message {
+  margin-left: 12%;
+  background: #f0f5ff;
+}
+
+.assistant-message {
+  margin-right: 5%;
+  background: #fff;
+  box-shadow: 0 0.25rem 1.2rem rgb(20 40 80 / 6%);
+}
+
+.message-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #657187;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.assistant-message markdown {
+  overflow-wrap: anywhere;
+}
+
+.assistant-message markdown table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+}
+
+.assistant-message markdown th,
+.assistant-message markdown td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #dee2e6;
+  text-align: left;
+}
+
+.assistant-message markdown th {
+  background: #f1f5fb;
+}
+
+.chat-input .form-control {
+  min-height: 3rem;
+}
