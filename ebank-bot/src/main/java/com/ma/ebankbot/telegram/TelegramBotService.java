@@ -45,13 +45,20 @@ public class TelegramBotService implements LongPollingSingleThreadUpdateConsumer
             botsApplication = new TelegramBotsLongPollingApplication();
             botsApplication.registerBot(token, this);
             logger.info("Telegram bot long polling started");
-        } catch (TelegramApiException e) {
-            throw new IllegalStateException("Unable to start Telegram bot", e);
+        } catch (Exception e) {
+            // On ne relance PAS l'exception : Telegram est facultatif,
+            // il ne doit pas empêcher le reste de l'application de démarrer.
+            telegramClient = null;
+            botsApplication = null;
+            logger.warn("Telegram bot NOT started (token invalide ?) : {}", e.getMessage());
         }
     }
 
     @Override
     public void consume(Update update) {
+        if (telegramClient == null) {
+            return;
+        }
         if (!update.hasMessage() || !update.getMessage().hasText()) {
             return;
         }
