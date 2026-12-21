@@ -7,22 +7,19 @@
     </button>
     <div class="collapse navbar-collapse" id="mainNavbar">
       <div class="navbar-nav me-auto">
-        <a class="nav-link" routerLink="/accounts" routerLinkActive="active">Home</a>
-        <a class="nav-link" routerLink="/accounts" routerLinkActive="active">Accounts</a>
+        <a class="nav-link" routerLink="/accounts" routerLinkActive="active">Comptes</a>
         <a class="nav-link" routerLink="/bot" routerLinkActive="active">Bot</a>
-        <div class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/accounts">Accounts</a></li>
-            <li><a class="dropdown-item" routerLink="/bot">Assistant</a></li>
-          </ul>
-        </div>
-        <span class="nav-link disabled" aria-disabled="true">Disabled</span>
+        @if (auth.hasRole('CLIENT')) {
+          <a class="nav-link" routerLink="/credit/depot" routerLinkActive="active">Déposer un crédit</a>
+          <a class="nav-link" routerLink="/credit/mes-demandes" routerLinkActive="active">Mes demandes</a> <a class="nav-link" routerLink="/credit/telegram" routerLinkActive="active">Lier Telegram</a>
+        }
+        @if (auth.hasRole('CONSEILLER')) {
+          <a class="nav-link" routerLink="/credit/conseiller" routerLinkActive="active">Tableau de bord</a>
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Operations</a>
+        }
       </div>
-      <form class="d-flex" role="search" (submit)="$event.preventDefault()">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
+      <span class="navbar-text me-3">{{ auth.username }}</span>
+      <button class="btn btn-outline-danger btn-sm" (click)="auth.logout()">Déconnexion</button>
     </div>
   </div>
 </nav>

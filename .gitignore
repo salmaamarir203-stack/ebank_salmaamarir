@@ -36,3 +36,7 @@ angular-front/node_modules/
 angular-front/dist/
 .env
 *.log
+node_modules/
+dist/
+.angular/
+.idea/

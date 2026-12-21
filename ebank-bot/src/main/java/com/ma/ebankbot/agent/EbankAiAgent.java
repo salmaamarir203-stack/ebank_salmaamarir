@@ -26,7 +26,7 @@ public class EbankAiAgent {
                         Si la question n'a aucun rapport avec les clients ou les comptes bancaires,
                         ou si aucune information n'est disponible, réponds exactement : je ne sais pas.
                         """)
-                .defaultToolCallbacks(tools)
+                .defaultToolCallbacks(java.util.Arrays.stream(tools.getToolCallbacks()).filter(t -> !t.getToolDefinition().name().toLowerCase().replace("_", "").matches(".*(deposerdemandecredit|consultermesdemandes).*")).toArray(org.springframework.ai.tool.ToolCallback[]::new))
                 .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
                 .build();
     }
