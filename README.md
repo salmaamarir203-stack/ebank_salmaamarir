@@ -12,8 +12,7 @@ Fonctionnalités :
 
 ## 1. Architecture
 
-![Schéma d'architecture](../../rendu-readme-et-captures/docs/screens/00-architecture.png)
-
+![Schéma d'architecture](docs/screens/00-architecture.png)
 Version simplifiée (Mermaid, affichée directement par GitHub / GitLab) :
 
 ```mermaid
@@ -165,20 +164,16 @@ function Get-Token($user) {
 1. **client1** : Angular, menu « Déposer un crédit » (ex. 15000 MAD, 12 mois). Une référence `CR-...` s'affiche.
 2. **client1** : menu « Lier Telegram » génère un code. Dans Telegram : `/lier CODE`, puis `/credit`, `20000`, `18`, bouton **Confirmer**. Le bot renvoie la référence.
 
-   ![Dépôt Telegram et suivi du statut](../../rendu-readme-et-captures/docs/screens/06-telegram-depot-et-statut.png)
-
+![Dépôt Telegram et suivi du statut](docs/screens/06-telegram-depot-et-statut.png)
 3. **client1** : « Mes demandes » affiche les demandes des deux canaux (ANGULAR et TELEGRAM), statut EN_ATTENTE.
 
-   ![Mes demandes en attente](../../rendu-readme-et-captures/docs/screens/02-mes-demandes-en-attente.png)
-
+![Mes demandes en attente](docs/screens/02-mes-demandes-en-attente.png)
 4. **conseiller1** : « Tableau de bord » affiche toutes les demandes, les compteurs (en attente, acceptées, refusées), le délai moyen de décision et le filtre sur la période de dépôt. Il traite la demande issue de Telegram (accepter ou refuser, avec motif).
 
-   ![Tableau de bord conseiller](../../rendu-readme-et-captures/docs/screens/03-tableau-de-bord-conseiller.png)
-
+![Tableau de bord conseiller](docs/screens/03-tableau-de-bord-conseiller.png)
 5. **client1** : « Mes demandes » affiche le nouveau statut ; `/statut` dans Telegram aussi.
 
-   ![Demandes acceptées côté client](../../rendu-readme-et-captures/docs/screens/07-mes-demandes-acceptees.png)
-
+![Demandes acceptées côté client](docs/screens/07-mes-demandes-acceptees.png)
 ### B. Contrôle des droits côté serveur
 
 ```powershell
@@ -211,8 +206,7 @@ Dans Telegram : `/credit`, `7777`, `9`, puis **ne pas cliquer** sur Confirmer. D
 2. Cliquer « Generer 10 operations » (ou `POST http://localhost:8057/operations/simulate?count=10`).
 3. Le nombre d'opérations, les cumuls des débits et des crédits, et le tableau par compte et par minute se mettent à jour toutes les 3 secondes, sans recharger la page.
 
-![Tableau de bord des opérations en temps réel](../../rendu-readme-et-captures/docs/screens/04-operations-kafka-temps-reel.png)
-
+![Tableau de bord des opérations en temps réel](docs/screens/04-operations-kafka-temps-reel.png)
 Lire directement le topic Kafka :
 ```powershell
 docker exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic bank-operations --from-beginning --max-messages 3
@@ -231,11 +225,11 @@ Dans Telegram, `/statut` affiche les demandes du client lié : référence, mont
 
 Assistant bancaire (chatbot Angular existant, outils MCP des clients et des comptes) :
 
-![Assistant bancaire](../../rendu-readme-et-captures/docs/screens/05-assistant-bancaire.png)
+![Assistant bancaire](docs/screens/05-assistant-bancaire.png)
 
 Liste des comptes bancaires (ebank-service) :
 
-![Comptes bancaires](../../rendu-readme-et-captures/docs/screens/01-comptes.png)
+![Comptes bancaires](docs/screens/01-comptes.png)
 
 ---
 
