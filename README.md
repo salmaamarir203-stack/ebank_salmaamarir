@@ -165,7 +165,7 @@ function Get-Token($user) {
 1. **client1** : Angular, menu « Déposer un crédit » (ex. 15000 MAD, 12 mois). Une référence `CR-...` s'affiche.
 2. **client1** : menu « Lier Telegram » génère un code. Dans Telegram : `/lier CODE`, puis `/credit`, `20000`, `18`, bouton **Confirmer**. Le bot renvoie la référence.
 
-   ![telegram-depot-et-statut.png](../../rendu-readme-et-captures/docs/screens/06-telegram-depot-et-statut.png)
+   ![Dépôt Telegram et suivi du statut](../../rendu-readme-et-captures/docs/screens/06-telegram-depot-et-statut.png)
 
 3. **client1** : « Mes demandes » affiche les demandes des deux canaux (ANGULAR et TELEGRAM), statut EN_ATTENTE.
 
@@ -231,7 +231,7 @@ Dans Telegram, `/statut` affiche les demandes du client lié : référence, mont
 
 Assistant bancaire (chatbot Angular existant, outils MCP des clients et des comptes) :
 
-![assistant-bancaire](../../rendu-readme-et-captures/docs/screens/05-assistant-bancaire.png)
+![Assistant bancaire](../../rendu-readme-et-captures/docs/screens/05-assistant-bancaire.png)
 
 Liste des comptes bancaires (ebank-service) :
 
