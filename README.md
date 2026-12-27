@@ -253,3 +253,7 @@ Les comptes d'ebank-service sont en mémoire : après son redémarrage, supprime
 1. Lancer Keycloak et Kafka : `docker compose up -d` (le realm ebank et les comptes de demonstration sont importes). Ne pas executer `docker start keycloak kafka`.
 2. Avant de lancer ebank-bot, definir les variables d'environnement `GROQ_API_KEY` (obligatoire) et `TELEGRAM_BOT_TOKEN` (pour Telegram).
 3. Administration Keycloak : admin / admin (demonstration uniquement).
+
+## 10. Config Service
+
+`config-service` (port 8888) fournit la configuration commune (dossier `src/main/resources/config`). Il demarre avant les autres services. Les fichiers locaux restent en secours s'il est arrete. Verification : http://localhost:8888/RELEVES/default

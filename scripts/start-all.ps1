@@ -34,6 +34,7 @@ while ($t -lt 240) {
 
 Write-Host "== Services ==" -ForegroundColor Cyan
 if (-not $env:TELEGRAM_BOT_TOKEN) { Write-Host "TELEGRAM_BOT_TOKEN absent : le bot demarrera sans Telegram" -ForegroundColor Yellow }
+Start-Svc "config-service"    8888 "config-service"
 Start-Svc "discovery-service" 8761 "discovery-service"
 Start-Svc "customer-service"  8056 "customer-service"
 Start-Svc "ebank-service"     8057 "ebank-service"
