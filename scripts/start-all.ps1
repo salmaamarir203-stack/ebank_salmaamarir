@@ -23,7 +23,7 @@ if ($LASTEXITCODE -ne 0) {
   if (Test-Path "C:\Program Files\Docker\Docker\Docker Desktop.exe") { Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe" } else { Write-Host "Ouvre Docker Desktop a la main (menu Demarrer). J attends..." -ForegroundColor Yellow }
   do { Start-Sleep 5; docker info *> $null } until ($LASTEXITCODE -eq 0)
 }
-docker start keycloak kafka | Out-Null
+docker inspect keycloak kafka *> $null; if ($LASTEXITCODE -eq 0) { docker start keycloak kafka | Out-Null } else { docker compose -f "$root\docker-compose.yml" up -d }
 
 Write-Host "Attente de Keycloak ..."
 $t = 0
