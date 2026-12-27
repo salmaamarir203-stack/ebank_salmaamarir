@@ -28,6 +28,11 @@ public class OperationRestController {
         return service.byAccount(id);
     }
 
+    @PostMapping("/operations/demo")
+    public Map<String, Object> demo(@RequestParam("mois") String mois) {
+        return Map.of("generated", service.demo(mois));
+    }
+
     @PostMapping("/operations/simulate")
     public Map<String, Object> simulate(@RequestParam(defaultValue = "20") int count) {
         return Map.of("generated", service.simulate(Math.min(count, 500)));

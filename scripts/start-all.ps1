@@ -39,6 +39,7 @@ Start-Svc "customer-service"  8056 "customer-service"
 Start-Svc "ebank-service"     8057 "ebank-service"
 Start-Svc "credit-service"    8059 "credit-service"
 Start-Svc "analytics-service" 8060 "analytics-service"
+Start-Svc "releves-service"   8061 "releves-service"
 Start-Svc "gateway-service"   9999 "gateway-service"
 Start-Svc "ebank-bot"         8058 "ebank-bot"
 

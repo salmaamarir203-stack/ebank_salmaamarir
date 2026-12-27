@@ -11,6 +11,8 @@ export const routes: Routes = [
   { path: 'credit/conseiller', canActivate: [roleGuard('CONSEILLER')],
     loadComponent: () => import('./credit/conseiller').then(m => m.Conseiller) },
   { path: 'credit/telegram', canActivate: [roleGuard('CLIENT')], loadComponent: () => import('./credit/telegram').then(m => m.Telegram) },
+  { path: 'credit/releves', canActivate: [roleGuard('CLIENT')],
+    loadComponent: () => import('./credit/releves').then(m => m.Releves) },
   { path: 'dashboard', canActivate: [roleGuard('CONSEILLER')],
     loadComponent: () => import('./analytics/analytics').then(m => m.Analytics) },
   { path: '', redirectTo: 'accounts', pathMatch: 'full' }

@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.time.YearMonth;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -82,6 +84,45 @@ public class OperationService {
             // l'operation reste enregistree meme si Kafka est indisponible
             log.warn("Publication Kafka impossible : {}", e.getMessage());
         }
+    }
+
+    // Donnees fictives datees d'un mois passe (demonstration des releves), sans toucher au solde actuel
+    public synchronized int demo(String mois) {
+        YearMonth periode = YearMonth.parse(mois);
+        if (!periode.isBefore(YearMonth.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "choisir un mois passe");
+        }
+        Instant debut = periode.atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant();
+        Instant fin = periode.plusMonths(1).atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant();
+        int done = 0;
+        for (BankAccount a : accounts.findAll()) {
+            List<Operation> ops = operations.findByAccountIdOrderByCreatedAtDesc(a.getId());
+            if (ops.stream().anyMatch(o -> !o.getCreatedAt().isBefore(debut) && o.getCreatedAt().isBefore(fin))) {
+                continue;
+            }
+            // solde a la fin du mois = solde juste avant la premiere operation posterieure
+            double solde = a.getBalance();
+            for (Operation o : ops) { // de la plus recente a la plus ancienne
+                if (!o.getCreatedAt().isBefore(fin)) {
+                    solde = o.getBalanceAfter() + (o.getType().equals("DEBIT") ? o.getAmount() : -o.getAmount());
+                }
+            }
+            for (int i = 3; i >= 0; i--) {
+                String type = i % 2 == 0 ? "DEBIT" : "CREDIT";
+                double amount = 20 + random.nextInt(130);
+                operations.save(Operation.builder()
+                        .id(UUID.randomUUID().toString())
+                        .accountId(a.getId())
+                        .type(type)
+                        .amount(amount)
+                        .balanceAfter(solde)
+                        .createdAt(debut.plusSeconds(86400L * (3 + i * 6)))
+                        .build());
+                solde += type.equals("DEBIT") ? amount : -amount;
+                done++;
+            }
+        }
+        return done;
     }
 
     public List<Operation> byAccount(String accountId) {

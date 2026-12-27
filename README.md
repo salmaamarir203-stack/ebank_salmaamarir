@@ -237,3 +237,13 @@ Liste des comptes bancaires (ebank-service) :
 
 - Le token du bot Telegram ne doit jamais être commité : il est lu depuis la variable d'environnement `TELEGRAM_BOT_TOKEN`.
 - La clé interne `ebank-secret-2026` et les mots de passe des comptes de démonstration ne servent que pour des données fictives.
+
+---
+
+## 8. Relevés mensuels (Spring Batch)
+
+`releves-service` (port 8061) : ItemReader (comptes et opérations du mois), ItemProcessor (soldes et totaux), ItemWriter (unicité compte + mois). Planifié le 1er de chaque mois. Association de démonstration : client1 = client 1, client2 = client 2.
+
+Démonstration : voir les commandes `POST /operations/demo?mois=AAAA-MM` puis `POST /api/releves/generer?mois=AAAA-MM` (rôle CONSEILLER). Relancer la seconde commande donne `nouveaux: 0`.
+
+Les comptes d'ebank-service sont en mémoire : après son redémarrage, supprimer `releves-service/data`.
