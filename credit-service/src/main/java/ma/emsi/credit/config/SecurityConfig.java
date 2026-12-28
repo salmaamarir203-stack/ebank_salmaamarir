@@ -3,6 +3,7 @@ package ma.emsi.credit.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.GrantedAuthority;
@@ -23,6 +24,12 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/internal/**", "/error").permitAll()
+                // MCP : accessible seulement depuis cette machine (chatbot)
+                .requestMatchers("/mcp").access((authentication, context) -> {
+                    String ip = context.getRequest().getRemoteAddr();
+                    return new AuthorizationDecision("127.0.0.1".equals(ip)
+                            || "0:0:0:0:0:0:0:1".equals(ip) || "::1".equals(ip));
+                })
                 .requestMatchers("/api/telegram/**").hasRole("CLIENT")
                 .requestMatchers(HttpMethod.POST, "/api/credits").hasRole("CLIENT")
                 .requestMatchers("/api/credits/mine").hasRole("CLIENT")
