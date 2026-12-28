@@ -257,3 +257,9 @@ Les comptes d'ebank-service sont en mémoire : après son redémarrage, supprime
 ## 10. Config Service
 
 `config-service` (port 8888) fournit la configuration commune (dossier `src/main/resources/config`). Il demarre avant les autres services. Les fichiers locaux restent en secours s'il est arrete. Verification : http://localhost:8888/RELEVES/default
+
+## 11. Securite de la gateway
+
+La gateway valide le token Keycloak. Comptes, operations, clients, statistiques et assistant web sont reserves au CONSEILLER ; `/internal` et `/mcp` ne sont pas accessibles par la gateway.
+
+Limite connue : les ports directs des services (8056, 8057, 8058) restent ouverts sur la machine locale.
