@@ -18,6 +18,7 @@ import java.util.UUID;
 public class CreditService {
 
     private final DemandeCreditRepository repository;
+    private final CreditEventPublisher publisher;
 
     public DemandeCredit deposer(DepotRequest req, String customerId) {
         DemandeCredit d = DemandeCredit.builder()
@@ -29,7 +30,9 @@ public class CreditService {
                 .statut(StatutCredit.EN_ATTENTE)
                 .dateDepot(LocalDateTime.now())
                 .build();
-        return repository.save(d);
+        DemandeCredit saved = repository.save(d);
+        publisher.publier(saved);
+        return saved;
     }
 
     public List<DemandeCredit> mesDemandes(String customerId) {
@@ -59,6 +62,8 @@ public class CreditService {
         d.setMotifDecision(motif);
         d.setConseillerId(conseillerId);
         d.setDateDecision(LocalDateTime.now());
-        return repository.save(d);
+        DemandeCredit saved = repository.save(d);
+        publisher.publier(saved);
+        return saved;
     }
 }

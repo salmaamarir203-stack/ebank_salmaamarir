@@ -38,6 +38,13 @@ interface Stats {
           <div class="text-muted">Total credits</div>
           <div class="fs-3 text-success">{{ stats().totals.totalCredit | number:'1.0-2' }}</div></div></div></div>
       </div>
+      <div class="alert alert-info">
+        Crédits reçus via Kafka : {{ credits().total }} |
+        En attente : {{ credits().enAttente }} |
+        Acceptés : {{ credits().acceptees }} |
+        Refusés : {{ credits().refusees }} |
+        Montant total : {{ credits().montantTotal | number:'1.0-2' }}
+      </div>
       <div class="text-muted small mb-2">
         Actualisation automatique toutes les 3 s
         @if (maj()) { - derniere mise a jour {{ maj() | date:'HH:mm:ss' }} }
@@ -67,6 +74,7 @@ export class Analytics implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   stats = signal<Stats>({ totals: { count: 0, totalDebit: 0, totalCredit: 0 }, rows: [] });
   erreur = signal('');
+  credits = signal({ total: 0, enAttente: 0, acceptees: 0, refusees: 0, montantTotal: 0 });
   maj = signal<Date | null>(null);
   private timer?: ReturnType<typeof setInterval>;
 
@@ -80,6 +88,9 @@ export class Analytics implements OnInit, OnDestroy {
   }
 
   private charger() {
+    this.http.get<{ total: number; enAttente: number; acceptees: number; refusees: number; montantTotal: number }>(
+      'http://localhost:9999/ANALYTICS-SERVICE/api/analytics/credits')
+      .subscribe({ next: c => this.credits.set(c), error: () => this.erreur.set('Statistiques indisponibles.') });
     this.http.get<Stats>('http://localhost:9999/ANALYTICS-SERVICE/api/analytics/stats').subscribe({
       next: s => { this.stats.set(s); this.maj.set(new Date()); this.erreur.set(''); },
       error: () => this.erreur.set('Statistiques indisponibles.')
